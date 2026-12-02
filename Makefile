@@ -61,6 +61,7 @@ test:
 	@python3 scripts/check_validation_receipt.py
 	@python3 scripts/test_check_validation_receipt.py
 	@python3 scripts/check_proof_escapes.py
+	@python3 scripts/check_non_vacuity.py
 	@bash scripts/test_check_proof_escapes.sh
 	@bash scripts/test_candidate_gate_diagnostics.sh
 	@bash scripts/test_check_trust_axioms.sh

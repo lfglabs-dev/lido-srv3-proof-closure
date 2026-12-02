@@ -106,16 +106,18 @@ and what it derives there.
 ### The remaining not-proven gap
 
 One `P-ADDRESS-1` gap is carried by no premise above and cannot be closed by
-adding one. Live sender/owner renaming is registered for the claim batch only
-(`PAddress1LiveRenaming.runClaimWithdrawalsTo_rename`,
-`actual_claim_batch_rename`). The tree holds no live-body renaming theorem for
-`transferFrom`, `requestWithdrawals` or `unwrap`, so there is nothing to compose
-them from; those writers keep source-shaped projection coverage whose four-input
+adding one. Live transfer-and-claim equivalence and post-transfer revocation are
+registered (`PAddress1TransferAndClaim.transfer_then_bob_claim_same_payout`,
+`transfer_then_alice_claim_reverts`, with concrete kernel-checked non-vacuity
+witness `transfer_and_claim_concrete_witness`), replacing the retired vacuous
+`LiveRenaming` module. The tree holds no live-body equivariance theorem for
+`requestWithdrawals` or `unwrap`, so there is nothing to compose them from;
+those writers keep source-shaped projection coverage whose four-input
 projection still carries environment booleans. Closing this needs new live-body
 proofs. No named assumption can honestly discharge it, because the missing
 content is the theorem itself — so the not-proven bullet stays published rather
 than being retired into a premise. `audit/guarantees.yaml` records it as the
-2026-09-21 named gap on the `P-ADDRESS-1` row, and
+named gap on the `P-ADDRESS-1` row, and
 `audit/OPEN-INDEPENDENT-VALIDATION.md` carries the exact-head receipt context.
 
 A second gap is **named, not retired**, on the bonus `P-ORACLE-SUPPLY-1` row.

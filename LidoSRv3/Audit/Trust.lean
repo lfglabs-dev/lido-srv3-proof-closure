@@ -143,7 +143,7 @@ import LidoSRv3.Audit.Guarantees.POracleSupply1EntryGuards
 import LidoSRv3.Audit.Guarantees.PConsolidation1VaultLazy
 import LidoSRv3.Audit.Guarantees.PTopup1AllocationViewsSeated
 import LidoSRv3.Audit.Guarantees.PTopup2ConfigNoReentry
-import LidoSRv3.Audit.Guarantees.PAddress1LiveRenaming
+import LidoSRv3.Audit.Guarantees.PAddress1TransferAndClaim
 import LidoSRv3.Audit.Guarantees.PTopup1AllocationViews
 import LidoSRv3.Audit.Guarantees.PDeposit1AllocationViews
 import LidoSRv3.Audit.Guarantees.PAccount1SubmitReport
@@ -1031,8 +1031,9 @@ list, there are no undisclosed project-level assumptions or proof escapes.
 -- abstract LiveRenaming of the queue world and every equivariant recipient
 -- callee; committed batches, their claim chains and the A-NO-REENTRY
 -- transcript transport.
-#print axioms LidoSRv3.Audit.Guarantees.PAddress1LiveRenaming.runClaimWithdrawalsTo_rename
-#print axioms LidoSRv3.Audit.Guarantees.PAddress1LiveRenaming.actual_claim_batch_rename
+#print axioms LidoSRv3.Audit.Guarantees.PAddress1TransferAndClaim.transfer_then_alice_claim_reverts
+#print axioms LidoSRv3.Audit.Guarantees.PAddress1TransferAndClaim.transfer_then_bob_claim_same_payout
+#print axioms LidoSRv3.Audit.Guarantees.PAddress1TransferAndClaim.transfer_and_claim_concrete_witness
 -- General rule (Thomas 2026-09-12) applied to P-CONSOLIDATION-ETH-1
 -- feePerRequest free Nat: naming scaffold PinnedFeeStaticcallShape
 -- names the pinned WithdrawalVaultEIP7685.sol:79-81 STATICCALL entry
