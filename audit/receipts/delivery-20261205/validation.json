@@ -1,0 +1,52 @@
+{
+  "validatedCommit": "a93b7978e4475e5d4d3d7ffa1d92e85771d48b05",
+  "proofSourceTree": "3237b9812143f09d332947d102e3124b91f2eafc",
+  "testEnvironment": {
+    "platform": "Linux x86_64 (kernel 6.8.0-151-generic), shared 8-core server, nice -n 10",
+    "lean": "4.31.0",
+    "python": "3.14.7",
+    "bash": "5.2.21",
+    "forge": "1.10.0",
+    "solidity": "0.8.25 (forge-managed) and checksummed 0.4.24 soljson",
+    "LEAN_NUM_THREADS": "2",
+    "RAYON_NUM_THREADS": "2",
+    "pathPrefix": "$HOME/.elan/bin:$HOME/.foundry/bin"
+  },
+  "commands": [
+    {
+      "command": "make prove",
+      "exitCode": 0,
+      "log": "audit/receipts/delivery-20261205/prove.log.gz",
+      "logSha256": "74ee6ce371e13e32e3457b07521b7b64cbe0ed51589c9f5b482319ba694820f3",
+      "executedCommit": "3c8e627c550089a6671ba6b883a4e532bb44537f"
+    },
+    {
+      "command": "make test",
+      "exitCode": 0,
+      "log": "audit/receipts/delivery-20261205/test.log.gz",
+      "logSha256": "0f6664f2b059e0bb1b7e78c0abe98b29fdf3c6cbba7a6829ae524029da8f2815",
+      "startedCommit": "a93b7978e4475e5d4d3d7ffa1d92e85771d48b05",
+      "completedCommit": "a93b7978e4475e5d4d3d7ffa1d92e85771d48b05"
+    },
+    {
+      "command": "lake build LidoSRv3 LidoSRv3Audit LidoSRv3Test AccountAddressChecks",
+      "exitCode": 0,
+      "log": "audit/receipts/delivery-20261205/libraries.log.gz",
+      "logSha256": "362219d5472926796efc882b63ae53e83c9cd4ca51596f78b12efa0e6c2a3ced",
+      "executedCommit": "a93b7978e4475e5d4d3d7ffa1d92e85771d48b05"
+    }
+  ],
+  "jobs": {
+    "make prove": 1933,
+    "library build": 2174
+  },
+  "differentialAndSigningKeyTests": 80,
+  "independentReviewStatus": "PENDING",
+  "revisionScope": "All three runs use the same proofSourceTree. make prove ran on main 3c8e627c; its generated proof logs and the refreshed tree-identity receipt were then committed as a93b7978, and make test and the library build ran on that commit. make test left no tracked file modified. The packaging commit adds only this receipt directory and report/DELIVERY-20261205.md and refreshes audit/validation-receipt.txt; it changes no Lean, build or test input. Compare the proof input tree as well as the commit IDs.",
+  "notRun": [
+    {
+      "check": "live RPC re-verification of deployed identities and immutables",
+      "reason": "ETH_RPC_URL was not set; verify_beacon_deposit_immutable, verify_lido_immutable, verify_consolidation_request_immutable, verify_deposit_thirty_two_ether and verify_srv3_identities ran offline against recorded fixtures"
+    }
+  ]
+}
