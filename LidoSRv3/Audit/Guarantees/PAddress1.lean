@@ -1,5 +1,6 @@
 import LidoSRv3.Audit.Guarantees.Registry
 import LidoSRv3.Audit.AddressEquivariance
+import LidoSRv3.Audit.Source.AddressTransferCorrespondence
 import LidoSRv3.Audit.Verity.AddressTransferTx
 import LidoSRv3.Audit.Verity.AddressTx
 import LidoSRv3.Audit.Verity.AddressRecipientCallBridge
@@ -324,23 +325,6 @@ theorem abstract_source_verity_tx_address_equivariance :
     LidoSRv3.Audit.Verity.AddressTx.composed_verity_tx_address_equivariance.2.2.2.1,
     LidoSRv3.Audit.Verity.AddressTx.composed_verity_tx_address_equivariance.2.2.2.2.1,
     LidoSRv3.Audit.Verity.AddressTx.composed_verity_tx_address_equivariance.2.2.2.2.2.2.2⟩
-
-/-- Bounded horizontal slice only: MODEL→SOURCE→official-Denote composition
-for the owner-operated WithdrawalQueue ERC-721 ownership handoff. This retained
-regression theorem is subordinate to the universal parent composition above. -/
-theorem bounded_transfer_model_source_tx :
-    (∀ caller fromAddr toAddr s, sourceTransfer caller fromAddr toAddr s =
-      modelTransfer caller fromAddr toAddr s) ∧
-    sourceTransfer 1 1 3 { owner := 1, approved := 9 } = some { owner := 3, approved := 0 } ∧
-    sourceTransfer 2 2 (swap12 3) (renameState12 { owner := 1, approved := 9 }) =
-      (sourceTransfer 1 1 3 { owner := 1, approved := 9 }).map renameState12 ∧
-    observe (run 1 1 3 1 9) = (true, 3, 0) ∧
-    observe (run 2 2 (swap12 3) (renameState12 { owner := 1, approved := 9 }).owner
-      (renameState12 { owner := 1, approved := 9 }).approved) =
-      (true, swap12 3, swap12 0) ∧
-    swap12 3 != 4 ∧ swap12 9 != 8 ∧
-    observe (run 9 1 3 1 9) = (false, 1, 9) := by
-  exact model_source_tx_address_equivariance_slice
 
 /-! Actual physical-claim recipient-CALL consumers. These are useful necessary
 execution results, separate from the abstract four-entry renaming model. -/
