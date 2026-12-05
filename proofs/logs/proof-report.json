@@ -8,9 +8,9 @@
   "command": "lake build LidoSRv3 LidoSRv3Legacy",
   "build": {
     "log": "proofs/logs/prove.txt",
-    "log_sha256": "58146a77a41a1185548b72cd07b7110bb9b5f1c7750fea5dcf6dc5ef573b417f",
-    "verified_at": "2026-09-22T12:40:27Z",
-    "verified_source_tree": "f351539d0d93d113aa9aaf5d133c500d26d626e7",
+    "log_sha256": "dbca018279c80b077b405df1976051b3e1439a088690a21c26ec67405d4c8f1e",
+    "verified_at": "2026-12-05T10:43:32Z",
+    "verified_source_tree": "3237b9812143f09d332947d102e3124b91f2eafc",
     "exit_status": 0
   },
   "targets": [
